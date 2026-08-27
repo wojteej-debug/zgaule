@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guessable - Guess the Song</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-easy">
+
+    <header>
+        <div class="logo"><span>g</span>uessable</div>
+        <div class="nav-links">
+            <button class="nav-btn active">Songs</button>
+            <button class="nav-btn">Leaderboard</button>
+        </div>
+        <button class="auth-btn">Sign in</button>
+    </header>
+
+    <main>
+        <div class="diff-selector">
+            <button class="diff-btn diff-easy active" onclick="setDifficulty('easy')">Easy</button>
+            <button class="diff-btn diff-medium" onclick="setDifficulty('medium')">Medium</button>
+            <button class="diff-btn diff-hard" onclick="setDifficulty('hard')">Hard</button>
+            <button class="diff-btn diff-expert" onclick="setDifficulty('expert')">Expert</button>
+            <button class="diff-btn diff-impossible" onclick="setDifficulty('impossible')">Impossible</button>
+        </div>
+
+        <h2 class="game-title">Guess the Song</h2>
+        <div class="game-subtitle">Próba <span id="attempt-count">1</span> z <span id="max-attempts">3</span></div>
+
+        <div class="music-cover">
+            <div class="music-note" id="cover-note">🎵</div>
+            <img id="cover-img" src="" alt="Album Artwork">
+        </div>
+
+        <div class="game-layout-grid">
+            <!-- Lewa kolumna: Odtwarzacz + Pole Wpisywania -->
+            <div class="left-column">
+                <div class="audio-container">
+                    <div class="segmented-progress-bar" id="progress-bar"></div>
+
+                    <div class="player-row">
+                        <div class="volume-control-box">
+                            <span class="volume-icon" id="volume-icon" onclick="toggleMute()">🔊</span>
+                            <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.01" value="0.8" oninput="changeVolume(this.value)">
+                        </div>
+
+                        <button class="play-main-btn" id="play-btn" onclick="toggleAudio()" disabled>▶</button>
+                        
+                        <!-- Przycisk SKIP po prawo od przycisku Play -->
+                        <button class="skip-btn-small" id="skip-btn" onclick="skipStep()">SKIP</button>
+
+                        <span class="time-label-current" id="time-limit-label">0.1s</span>
+                    </div>
+                </div>
+
+                <!-- Pole na zgadywanie -->
+                <div class="input-wrapper">
+                    <input type="text" id="guess-input" class="guess-input" placeholder="Wpisz tytuł piosenki lub wykonawcę..." autocomplete="off">
+                    <div id="autocomplete-list" class="autocomplete-list"></div>
+                </div>
+            </div>
+
+            <!-- Prawa kolumna: Panel wyboru czasów -->
+            <div class="time-selector-panel" id="time-panel">
+                <div class="time-selector-title">KROKI</div>
+                <button class="time-chip selected" data-time="0.1" onclick="toggleTimeChip(0.1)"><span>0.1s</span><span class="check-icon">✓</span></button>
+                <button class="time-chip selected" data-time="0.5" onclick="toggleTimeChip(0.5)"><span>0.5s</span><span class="check-icon">✓</span></button>
+                <button class="time-chip selected" data-time="2" onclick="toggleTimeChip(2)"><span>2.0s</span><span class="check-icon">✓</span></button>
+                <button class="time-chip" data-time="8" onclick="toggleTimeChip(8)"><span>8.0s</span><span class="check-icon"></span></button>
+                <button class="time-chip" data-time="15" onclick="toggleTimeChip(15)"><span>15s</span><span class="check-icon"></span></button>
+            </div>
+        </div>
+
+        <div id="status-msg" class="status-msg"></div>
+        <button id="next-btn" class="next-btn" onclick="loadNextSong()">Następna Piosenka ➔</button>
+
+        <audio id="audio-player"></audio>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
